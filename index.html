@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <title>Be My Valentine 🖤</title>
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
@@ -49,7 +48,7 @@ button {
 #yesBtn {
     background: linear-gradient(45deg, #ff1aff, #ff66cc);
     color: white;
-    left: 40%;
+    left: 38%;
     top: 60%;
 }
 
@@ -59,6 +58,24 @@ button {
     left: 55%;
     top: 60%;
     transition: left 0.4s ease-out, top 0.4s ease-out;
+}
+
+/* 📱 MOBILE FIX */
+@media (max-width: 600px) {
+    button {
+        padding: 10px 16px;
+        font-size: 1rem;
+    }
+
+    #yesBtn {
+        left: 20%;
+        top: 70%;
+    }
+
+    #noBtn {
+        left: 60%;
+        top: 70%;
+    }
 }
 </style>
 </head>
@@ -79,7 +96,6 @@ const message = document.getElementById("message");
 
 let missCount = 0;
 
-// AI dodge based on cursor distance
 document.addEventListener("mousemove", (e) => {
     const rect = noBtn.getBoundingClientRect();
     const btnX = rect.left + rect.width / 2;
@@ -112,7 +128,6 @@ function dodge() {
     noBtn.style.top = y + "px";
 }
 
-// YES button works now
 yesBtn.addEventListener("click", () => {
     alert("YAYYY 🖤💘 You said YES!");
 });
